@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilal's E-Shop</title>
+  <style>
+    /* General Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Header */
+    header {
+      background-color: blue;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Products Grid */
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 30px;
+    }
+
+    .product {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      width: 220px;
+      text-align: center;
+      transition: box-shadow 0.3s;
+      background: #fff;
+    }
+
+    .product:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 255, 0.2);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-size: 18px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .price {
+      font-size: 16px;
+      color: green;
+      margin-bottom: 10px;
+    }
+
+    .buy-btn {
+      background-color: blue;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .buy-btn:hover {
+      background-color: darkblue;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #f1f1f1;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .product-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav a {
+        margin: 10px 0 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>BILAL'S E-SHOP</h2>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">log in</a>
+    </nav>
+  </header>
+
+  <section class="product-grid">
+    <div class="product">
+      <img src="https://books-library.net/files/s-books-library.net-11041155Sl8G1.jpg" alt="Book 1" />
+      <div class="product-name">Book Title 1</div>
+      <div class="price">$20</div>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1698056513i/168693132.jpg" alt="Book 2" />
+      <div class="product-name">Book Title 2</div>
+      <div class="price">$20</div>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://i.pinimg.com/originals/bf/1a/11/bf1a11e934515fe6f950cb70988bebdf.jpg" alt="Book 3" />
+      <div class="product-name">Book Title 3</div>
+      <div class="price">$20</div>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 BILAL'S E-SHOP. All rights reserved.
+  </footer>
+<script type="text/javascript">
+
+  const buyButtons = document.querySelectorAll('.buy-btn');
+
+
+  buyButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const productName = button.parentElement.querySelector('.product-name').textContent;
+      alert(`${productName} added to cart!`);
+    });
+  });
+</script>
+</body>
+</html>
